@@ -108,6 +108,10 @@ export default function App() {
     abortRef.current = ac
     try {
       let acc = ''
+      // 模型偶尔把整段回复都写进「思考过程」，正文是空的：自动重试一次
+      for (let attempt = 0; attempt < 2; attempt++) {
+      acc = ''
+      setStreaming('')
       await streamChat({
         url: ep.url,
         authHeader: ep.authHeader,
@@ -129,7 +133,13 @@ export default function App() {
           setStreaming(isStory ? parseStory(shown).narrative || shown : shown)
         },
       })
+      if (parseMood(acc).rest.trim()) break
+      }
       const pm = parseMood(acc)
+      if (!pm.rest.trim()) {
+        setError(`${persona.name}走神了，没说出话来。点「↻ 换一条」再试一次。`)
+        return
+      }
       if (pm.mood) setEmotion(pm.mood)
       let done: Message = isStory
         ? { role: 'assistant', ...fromStory(pm.rest) }
@@ -168,6 +178,11 @@ export default function App() {
 
   async function regenerate() {
     if (busy) return
+    // 上一次没回出话（最后一条是玩家的）：直接再答一次
+    if (messages[messages.length - 1]?.role === 'user') {
+      await generate(messages, drink)
+      return
+    }
     const idx = messages.map((m) => m.role).lastIndexOf('assistant')
     if (idx <= 0) return
     const history = messages.slice(0, idx)
@@ -279,7 +294,8 @@ export default function App() {
     storyMode && !busy && messages[messages.length - 1]?.role === 'assistant'
       ? (messages[messages.length - 1].options ?? [])
       : []
-  const canRegen = !busy && messages.length > 1 && lastAssistant === messages[messages.length - 1]
+  const canRegen =
+    !busy && messages.length > 1 && (lastAssistant === messages[messages.length - 1] || messages[messages.length - 1]?.role === 'user')
 
   return (
     <div className="room relative mx-auto h-full max-w-md overflow-hidden">
