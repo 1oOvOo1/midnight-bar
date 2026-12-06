@@ -286,7 +286,10 @@ export default function App() {
       <Scene persona={persona} emotion={emotion} pose={mixing ? 'mix' : 'talk'} speaking={busy} />
 
       <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 py-2.5">
-        <span className="text-sm tracking-widest text-[var(--amber-soft)] drop-shadow-lg">星月酒馆</span>
+        <span className="flex items-baseline gap-2 drop-shadow-lg">
+          <span className="text-sm tracking-widest text-[var(--amber-soft)]">星月酒馆</span>
+          <span className="text-[10px] text-[var(--muted)]">内容由 AI 生成</span>
+        </span>
         <div className="flex items-center gap-1.5">
           {personas.map((p) => {
             const on = p.id === personaId

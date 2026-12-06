@@ -103,14 +103,14 @@ export function DialogueBox(p: Props) {
       )}
 
       <div className="glass border-t px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <div className="mb-1 flex items-center justify-between">
+        <div className="mb-1 flex flex-wrap items-center justify-between gap-y-1">
           <span
-            className="rounded-full px-2.5 py-0.5 text-sm font-medium"
+            className="shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-sm font-medium"
             style={{ background: `${p.persona.accent}2e`, color: 'var(--cream)' }}
           >
             {p.persona.name}
           </span>
-          <div className="flex gap-3 text-xs text-[var(--faint)]">
+          <div className="flex flex-wrap justify-end gap-x-3 gap-y-1 whitespace-nowrap text-xs text-[var(--faint)]">
             <button onClick={p.onSpeak} className="active:scale-95 hover:text-[var(--amber-soft)]">🔊 读</button>
             <button onClick={p.onHide} className="active:scale-95 hover:text-[var(--amber-soft)]">⤓ 隐藏</button>
             <button onClick={p.onOpenLog} className="active:scale-95">⤴ 回顾</button>
@@ -162,7 +162,7 @@ export function DialogueBox(p: Props) {
               }
             }}
             rows={1}
-            placeholder={p.storyMode ? '选上面，或自己说他会怎么做…' : '和 TA 说点什么…'}
+            placeholder={p.storyMode ? '选一个，或自己写…' : '和 TA 说点什么…'}
             className="max-h-28 flex-1 resize-none rounded-2xl border border-[var(--glass-brd)] bg-[var(--bar-2)]/80 px-4 py-2.5 text-[15px] text-[var(--cream)] outline-none placeholder:text-[var(--faint)] focus:border-[var(--amber)]/50"
           />
           <button
