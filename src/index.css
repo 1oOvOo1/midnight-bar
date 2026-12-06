@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+:root {
+  /* Warm, dim late-night bar palette */
+  --bar-0: #120c0a; /* deepest */
+  --bar-1: #1a1310;
+  --bar-2: #241a15;
+  --bar-3: #2f231c;
+  --wood: #3a2a20;
+  --amber: #e8a24a;
+  --amber-soft: #f2c88a;
+  --cream: #f3e9dc;
+  --muted: #b7a394;
+  --faint: #7d6d61;
+  --glass: rgba(40, 28, 22, 0.55);
+  --glass-brd: rgba(232, 162, 74, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--cream);
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  letter-spacing: 0.2px;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* The room: dark with a warm pool of light behind the bar */
+.room {
+  background:
+    radial-gradient(
+      120% 80% at 50% 8%,
+      rgba(232, 162, 74, 0.16) 0%,
+      rgba(232, 162, 74, 0.04) 32%,
+      transparent 60%
+    ),
+    linear-gradient(180deg, var(--bar-1) 0%, var(--bar-0) 100%);
+}
+
+/* Frosted glass panel (chat area, menus) */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-brd);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Warm glow for the focused bartender / accents */
+.glow {
+  box-shadow: 0 0 40px -8px rgba(232, 162, 74, 0.35);
+}
+
+/* Chat bubbles */
+.bubble-npc {
+  background: linear-gradient(180deg, var(--bar-3), var(--bar-2));
+  border: 1px solid var(--glass-brd);
+}
+.bubble-me {
+  background: linear-gradient(180deg, #46331f, #3a2a1a);
+  border: 1px solid rgba(232, 162, 74, 0.3);
+}
+
+/* Blinking caret while the bartender "types" */
+.caret::after {
+  content: '▌';
+  margin-left: 1px;
+  color: var(--amber-soft);
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Thin warm scrollbar */
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(232, 162, 74, 0.25);
+  border-radius: 99px;
+}
+
+/* Gentle rise-in for new messages */
+.rise {
+  animation: rise 0.35s ease both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* 立绘：换人/换表情时平滑淡入（去掉了缩放呼吸，违和感太强） */
+@keyframes portraitIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.stage-img {
+  animation: portraitIn 0.45s ease both;
+}
