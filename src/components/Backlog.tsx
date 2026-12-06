@@ -54,7 +54,14 @@ export function Backlog({
         className="scroll-thin flex-1 space-y-3 overflow-y-auto px-4 py-3"
         onClick={(e) => e.stopPropagation()}
       >
-        {messages.map((m, i) => (
+        {messages.map((m, i) =>
+          m.newTopic ? (
+            <div key={i} className="flex items-center gap-3 py-1 text-xs text-[var(--faint)]">
+              <span className="h-px flex-1 bg-[var(--glass-brd)]" />
+              换了个话题
+              <span className="h-px flex-1 bg-[var(--glass-brd)]" />
+            </div>
+          ) : (
           <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
             <div
               className={`max-w-[82%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-[14px] leading-relaxed ${
@@ -64,7 +71,8 @@ export function Backlog({
               {m.content}
             </div>
           </div>
-        ))}
+          ),
+        )}
         <div className="pt-2 text-center text-xs text-[var(--faint)]">点空白处、按 Esc 或上方「关闭」都能退出</div>
       </div>
     </div>

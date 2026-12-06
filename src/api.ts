@@ -9,23 +9,26 @@ export interface ChatOpts {
   url: string
   /** 自带 key 模式下的 Authorization 头（Bearer ...）；演示版留空，key 由代理注入 */
   authHeader?: string
+  /** deepseek-flash（快）/ deepseek-v4-pro（质量高，先思考几秒） */
+  model: string
 }
 
 /**
  * 流式调用 DeepSeek。演示版走代理（key 服务端注入），自带 key 走直连（浏览器带 key）。
  * 返回完整文本；每拿到一段增量就回调 onDelta。
  */
-export async function streamChat({ system, messages, signal, onDelta, url, authHeader }: ChatOpts): Promise<string> {
+export async function streamChat({ system, messages, signal, onDelta, url, authHeader, model }: ChatOpts): Promise<string> {
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...(authHeader ? { Authorization: authHeader } : {}) },
     body: JSON.stringify({
-      model: 'deepseek-chat',
+      model,
       stream: true,
       temperature: 1.1,
       presence_penalty: 0.4,
       frequency_penalty: 0.5,
-      max_tokens: 500,
+      // 两个模型都会先「思考」，思考也算在输出里，留足余量免得正文被截断
+      max_tokens: 1500,
       messages: [{ role: 'system', content: system }, ...messages],
     }),
     signal,

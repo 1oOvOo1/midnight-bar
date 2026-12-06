@@ -15,6 +15,10 @@ interface Props {
   onSend: (t: string) => void
   onOrder: (d: Drink) => void
   onRegen: () => void
+  canUndo: boolean
+  onUndo: () => void
+  canNewTopic: boolean
+  onNewTopic: () => void
   onOpenLog: () => void
   onHide: () => void
   onSpeak: () => void
@@ -110,8 +114,14 @@ export function DialogueBox(p: Props) {
             <button onClick={p.onSpeak} className="active:scale-95 hover:text-[var(--amber-soft)]">🔊 读</button>
             <button onClick={p.onHide} className="active:scale-95 hover:text-[var(--amber-soft)]">⤓ 隐藏</button>
             <button onClick={p.onOpenLog} className="active:scale-95">⤴ 回顾</button>
+            {p.canUndo && (
+              <button onClick={p.onUndo} title="撤掉你上一句和 TA 的回复" className="active:scale-95 hover:text-[var(--amber-soft)]">↶ 回退</button>
+            )}
             {p.canRegen && (
               <button onClick={p.onRegen} className="active:scale-95 hover:text-[var(--amber-soft)]">↻ 换一条</button>
+            )}
+            {p.canNewTopic && (
+              <button onClick={p.onNewTopic} title="结束当前话题或故事，聊点别的" className="active:scale-95 hover:text-[var(--amber-soft)]">⇄ 换话题</button>
             )}
           </div>
         </div>

@@ -19,7 +19,10 @@ export function liveStrip(text: string): string {
   return rest
 }
 
-export function portraitSrc(id: string, emotion: Emotion): string {
+/** 立绘姿态：talk = 面对面聊天（默认）；mix = 正在调酒（点单时） */
+export type Pose = 'talk' | 'mix'
+
+export function portraitSrc(id: string, emotion: Emotion, pose: Pose = 'talk'): string {
   const suffix = emotion === 'happy' ? '_happy' : emotion === 'serious' ? '_serious' : ''
-  return `${import.meta.env.BASE_URL}portraits/${id}${suffix}.png`
+  return `${import.meta.env.BASE_URL}portraits/${id}${pose === 'talk' ? '_talk' : ''}${suffix}.png`
 }

@@ -5,6 +5,10 @@ export interface Message {
   content: string
   /** 故事模式：从回复里解析出的分支选项 */
   options?: string[]
+  /** 调酒师这条回复的神情（存下来，发给模型时补回【情绪】标记） */
+  mood?: 'calm' | 'happy' | 'serious'
+  /** 「换个话题」的分隔点：发给模型的历史从这里开始 */
+  newTopic?: boolean
 }
 
 /** 日常陪伴 / 故事续写 */

@@ -6,6 +6,8 @@ interface Store {
   lastPersonaId?: string
   convos: Record<string, Message[]>
   customPersonas?: Persona[]
+  /** 每位调酒师当前点着的酒（id），刷新后保持故事模式等状态 */
+  drinks?: Record<string, string>
 }
 
 function read(): Store {
@@ -13,7 +15,7 @@ function read(): Store {
     const raw = localStorage.getItem(KEY)
     if (!raw) return { convos: {} }
     const s = JSON.parse(raw) as Store
-    return { lastPersonaId: s.lastPersonaId, convos: s.convos ?? {}, customPersonas: s.customPersonas ?? [] }
+    return { lastPersonaId: s.lastPersonaId, convos: s.convos ?? {}, customPersonas: s.customPersonas ?? [], drinks: s.drinks ?? {} }
   } catch {
     return { convos: {} }
   }
@@ -50,6 +52,21 @@ export function loadLastPersona(): string | null {
 export function clearConvo(id: string) {
   const s = read()
   delete s.convos[id]
+  if (s.drinks) delete s.drinks[id]
+  write(s)
+}
+
+export function loadDrinkId(id: string): string | undefined {
+  return read().drinks?.[id]
+}
+
+export function saveDrinkId(id: string, drinkId: string | undefined) {
+  const s = read()
+  const drinks = { ...(s.drinks ?? {}) }
+  if (drinks[id] === drinkId) return
+  if (drinkId) drinks[id] = drinkId
+  else delete drinks[id]
+  s.drinks = drinks
   write(s)
 }
 

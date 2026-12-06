@@ -4,11 +4,35 @@ import type { Persona } from '../types'
 import type { KeyMode } from '../keys'
 import { PORTABLE } from '../keys'
 
+function SwitchRow({ title, desc, on, onChange }: { title: string; desc: string; on: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--glass-brd)] p-3">
+      <span className="flex-1 text-sm">
+        {title}
+        <span className="mt-0.5 block text-xs text-[var(--faint)]">{desc}</span>
+      </span>
+      <button
+        role="switch"
+        aria-checked={on}
+        aria-label={title}
+        onClick={() => onChange(!on)}
+        className={`relative h-6 w-11 shrink-0 rounded-full transition ${on ? 'bg-[var(--amber)]' : 'bg-white/15'}`}
+      >
+        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${on ? 'left-[22px]' : 'left-0.5'}`} />
+      </button>
+    </div>
+  )
+}
+
 interface Props {
   customPersonas: Persona[]
   onAdd: (p: Persona) => void
   onDelete: (id: string) => void
   onClose: () => void
+  autoRead: boolean
+  onAutoRead: (v: boolean) => void
+  hqChat: boolean
+  onHqChat: (v: boolean) => void
   readParens: boolean
   onToggleReadParens: (v: boolean) => void
   keyMode: KeyMode
@@ -24,6 +48,10 @@ export function Settings({
   onAdd,
   onDelete,
   onClose,
+  autoRead,
+  onAutoRead,
+  hqChat,
+  onHqChat,
   readParens,
   onToggleReadParens,
   keyMode,
@@ -143,28 +171,30 @@ export function Settings({
 
         <section>
           <div className="mb-2 text-sm text-[var(--amber-soft)]">语音朗读</div>
-          <label className="flex items-center justify-between gap-3 rounded-xl border border-[var(--glass-brd)] p-3">
-            <span className="flex-1 text-sm">
-              朗读括号里的动作描写
-              <span className="mt-0.5 block text-xs text-[var(--faint)]">
-                默认关闭：念台词时跳过「（…）」这类动作/旁白。打开则连括号里的也念。
-              </span>
-            </span>
-            <button
-              role="switch"
-              aria-checked={readParens}
-              onClick={() => onToggleReadParens(!readParens)}
-              className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-                readParens ? 'bg-[var(--amber)]' : 'bg-white/15'
-              }`}
-            >
-              <span
-                className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${
-                  readParens ? 'left-[22px]' : 'left-0.5'
-                }`}
-              />
-            </button>
-          </label>
+          <div className="space-y-2">
+            <SwitchRow
+              title="调酒师回复后自动朗读一遍"
+              desc="默认关闭。打开后每条新回复说完就自动念一遍；关闭时也可以点对话框里的「🔊 读」手动听。和顶栏的 🔈 是同一个开关。"
+              on={autoRead}
+              onChange={onAutoRead}
+            />
+            <SwitchRow
+              title="朗读括号里的动作描写"
+              desc="默认关闭：念台词时跳过「（…）」这类动作/旁白。打开则连括号里的也念。"
+              on={readParens}
+              onChange={onToggleReadParens}
+            />
+          </div>
+        </section>
+
+        <section>
+          <div className="mb-2 text-sm text-[var(--amber-soft)]">模型</div>
+          <SwitchRow
+            title="日常聊天也用高质量模型"
+            desc="默认关闭。「来杯假如」续写故事总是用高质量模型（deepseek-v4-pro）；日常聊天默认用快速模型（deepseek-flash），一秒出字。打开后聊天也更有文采，但每句要先想 3~5 秒，也更费额度。"
+            on={hqChat}
+            onChange={onHqChat}
+          />
         </section>
 
         <section>

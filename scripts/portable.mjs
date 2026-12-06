@@ -42,7 +42,7 @@ if (existsSync(assetsDir) && readdirSync(assetsDir).length === 0) rmSync(assetsD
 writeFileSync(
   join(outDir, '使用说明.txt'),
   [
-    '深夜小酒馆 · 下载版',
+    '星月酒馆 · 下载版',
     '',
     '1. 解压整个文件夹（别只拿出 index.html，立绘在 portraits 文件夹里）。',
     '2. 用 Chrome 或 Edge 双击打开 index.html。',
