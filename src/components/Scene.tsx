@@ -21,7 +21,7 @@ export function Scene({
         onError={(e) => {
           const img = e.currentTarget
           if (!persona.portrait && !img.src.endsWith(`/portraits/${persona.id}.png`)) {
-            img.src = `/portraits/${persona.id}.png`
+            img.src = `${import.meta.env.BASE_URL}portraits/${persona.id}.png`
           }
         }}
         className={`stage-img h-full w-full object-cover object-[center_12%] ${speaking ? 'talk' : ''}`}

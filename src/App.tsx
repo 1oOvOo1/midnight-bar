@@ -7,7 +7,7 @@ import { PERSONAS, buildSystem } from './personas'
 import { parseStory } from './story'
 import { parseMood, liveStrip, type Emotion } from './mood'
 import { synthSpeech, stripForSpeech } from './tts'
-import { getKeyMode, getUserKey, setKeyMode as saveKeyMode, setUserKey as saveUserKey, resolveEndpoint, type KeyMode } from './keys'
+import { PORTABLE, getKeyMode, getUserKey, setKeyMode as saveKeyMode, setUserKey as saveUserKey, resolveEndpoint, type KeyMode } from './keys'
 import { Settings } from './components/Settings'
 import {
   loadConvo,
@@ -44,7 +44,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
   const [logOpen, setLogOpen] = useState(false)
   const [boxHidden, setBoxHidden] = useState(false)
-  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(() => PORTABLE && !getUserKey('deepseek'))
   const [voiceOn, setVoiceOn] = useState(() => localStorage.getItem('mb.voice') === '1')
   // 朗读括号里的动作描写？默认关（不读）。设置里可开。
   const [readParens, setReadParens] = useState(() => localStorage.getItem('mb.readParens') === '1')
@@ -212,7 +212,7 @@ export default function App() {
                 style={{ borderColor: on ? p.accent : 'var(--glass-brd)' }}
               >
                 <img
-                  src={p.portrait ?? `/portraits/${p.id}.png`}
+                  src={p.portrait ?? `${import.meta.env.BASE_URL}portraits/${p.id}.png`}
                   alt={p.name}
                   className="h-full w-full object-cover object-[center_12%]"
                 />

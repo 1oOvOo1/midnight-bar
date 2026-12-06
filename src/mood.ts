@@ -21,5 +21,5 @@ export function liveStrip(text: string): string {
 
 export function portraitSrc(id: string, emotion: Emotion): string {
   const suffix = emotion === 'happy' ? '_happy' : emotion === 'serious' ? '_serious' : ''
-  return `/portraits/${id}${suffix}.png`
+  return `${import.meta.env.BASE_URL}portraits/${id}${suffix}.png`
 }

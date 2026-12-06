@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:portable": "tsc -b && node scripts/portable.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

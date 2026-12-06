@@ -7,11 +7,15 @@
  */
 export type KeyMode = 'demo' | 'byo'
 
+/** 下载版（便携版，双击 index.html 打开）：没有服务端代理，只能自带 key */
+export const PORTABLE = import.meta.env.MODE === 'portable'
+
 const K_MODE = 'mb.keyMode'
 const K_DEEPSEEK = 'mb.key.deepseek'
 const K_DASHSCOPE = 'mb.key.dashscope'
 
 export function getKeyMode(): KeyMode {
+  if (PORTABLE) return 'byo'
   return localStorage.getItem(K_MODE) === 'byo' ? 'byo' : 'demo'
 }
 export function setKeyMode(m: KeyMode) {

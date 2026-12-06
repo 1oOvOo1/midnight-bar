@@ -6,7 +6,7 @@ export function Portrait({ persona }: { persona: Persona }) {
     <div className="relative h-52 shrink-0 overflow-hidden">
       <img
         key={persona.id}
-        src={`/portraits/${persona.id}.png`}
+        src={`${import.meta.env.BASE_URL}portraits/${persona.id}.png`}
         alt={persona.name}
         className="rise h-full w-full object-cover object-[center_18%]"
       />

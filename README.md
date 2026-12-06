@@ -7,6 +7,13 @@
 
 移动端优先，可「添加到主屏幕」当 app 用。**key 只存你自己的浏览器，不上传任何服务器。**
 
+## 📥 下载即玩（不用装任何东西）
+1. 到 [**Releases 页面**](https://github.com/1oOvOo1/midnight-bar/releases/latest) 下载 `midnight-bar-portable.zip`
+2. 解压整个文件夹，用 **Chrome / Edge** 双击打开 `index.html`
+3. 第一次打开会弹出设置，填入你自己的 [DeepSeek key](https://platform.deepseek.com)（聊天用），[百炼 key](https://bailian.console.aliyun.com) 选填（语音用）
+
+下载版只有「自带 key」模式，国内直连、不用翻墙；key 只存在你电脑的浏览器里。
+
 ## ✨ 特色
 - **三位调酒师**（AI 娘拟人立绘）：小鲸（温柔治愈）、小克（毒舌损友）、白龙（话少神秘），各有人设、开场白、招牌酒与音色。
 - **第一人称 VN 布局**：立绘铺满 + ADV 对话框，不是聊天气泡。
@@ -48,6 +55,8 @@ npm run dev
 ## ☁️ 部署
 纯前端 + 两个无密钥可退休的代理函数。详见 [`部署说明.md`](部署说明.md)（含 Vercel 步骤与注意事项）。
 `npm run build` 产出 `dist/`，静态托管即可；自带 key 模式无需任何后端。
+
+打下载版：`npm run build:portable` → `release/midnight-bar-portable.zip`（JS/CSS 内嵌进 index.html，可直接双击打开）。
 
 ## ⚖️ 合规与声明
 - 调酒师为 **AI 虚拟拟人形象**，非现实人物/IP。

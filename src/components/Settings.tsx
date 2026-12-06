@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { exportSave, importSave } from '../storage'
 import type { Persona } from '../types'
 import type { KeyMode } from '../keys'
+import { PORTABLE } from '../keys'
 
 interface Props {
   customPersonas: Persona[]
@@ -93,6 +94,11 @@ export function Settings({
       <div className="scroll-thin flex-1 space-y-5 overflow-y-auto px-4 py-4 text-[var(--cream)]">
         <section>
           <div className="mb-2 text-sm text-[var(--amber-soft)]">API Key</div>
+          {PORTABLE ? (
+            <p className="mb-2 rounded-lg bg-white/5 px-3 py-2 text-xs text-[var(--amber-soft)]">
+              这是下载版，需要填你自己的 key 才能聊天。填好后关闭设置就能开始。
+            </p>
+          ) : (
           <div className="mb-2 flex gap-1 rounded-xl border border-[var(--glass-brd)] p-1">
             {(['demo', 'byo'] as const).map((m) => (
               <button
@@ -106,6 +112,7 @@ export function Settings({
               </button>
             ))}
           </div>
+          )}
           {keyMode === 'demo' ? (
             <p className="text-xs text-[var(--faint)]">
               用公用额度，有限制、可能偶尔忙。想无限畅聊、保护隐私，就切到「自带 key」填自己的。
