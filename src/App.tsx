@@ -5,7 +5,7 @@ import { Backlog } from './components/Backlog'
 import { streamChat } from './api'
 import { PERSONAS, DRINKS, buildSystem } from './personas'
 import { parseStory } from './story'
-import { parseMood, liveStrip, type Emotion } from './mood'
+import { parseMood, liveStrip, portraitUrl, type Emotion } from './mood'
 import { synthSpeech, stripForSpeech } from './tts'
 import { PORTABLE, getKeyMode, getUserKey, setKeyMode as saveKeyMode, setUserKey as saveUserKey, resolveEndpoint, type KeyMode } from './keys'
 import { Settings } from './components/Settings'
@@ -320,7 +320,7 @@ export default function App() {
                 style={{ borderColor: on ? p.accent : 'var(--glass-brd)' }}
               >
                 <img
-                  src={p.portrait ?? `${import.meta.env.BASE_URL}portraits/${p.id}.png`}
+                  src={p.portrait ?? portraitUrl(p.id)}
                   alt={p.name}
                   className="h-full w-full object-cover object-[center_12%]"
                 />

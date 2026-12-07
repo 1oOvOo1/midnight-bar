@@ -17,9 +17,23 @@ export function liveStrip(text: string): string {
   return parseMood(text).rest.replace(/[【[](\s*情(\s*绪(\s*[:：][^】\]\n]{0,4})?)?)?$/, '')
 }
 
+/**
+ * 下载版（单一 HTML）把全部立绘以 data URI 注入到 window.__MB_PORTRAITS__，
+ * 这样一个文件就能打开（手机上无需随附 portraits 文件夹）。
+ * 在线版 / 开发版此值为 undefined，正常走 portraits/*.webp 文件。
+ */
+const INLINE = (globalThis as Record<string, unknown>).__MB_PORTRAITS__ as
+  | Record<string, string>
+  | undefined
+
+/** 按文件名(不含扩展名，如 `deepseek_talk_happy`)拿到立绘地址 */
+export function portraitUrl(name: string): string {
+  return INLINE?.[name] ?? `${import.meta.env.BASE_URL}portraits/${name}.webp`
+}
+
 export function portraitSrc(id: string, emotion: Emotion, pose: Pose = 'talk'): string {
   const suffix = emotion === 'happy' ? '_happy' : emotion === 'serious' ? '_serious' : ''
-  return `${import.meta.env.BASE_URL}portraits/${id}${pose === 'talk' ? '_talk' : ''}${suffix}.png`
+  return portraitUrl(`${id}${pose === 'talk' ? '_talk' : ''}${suffix}`)
 }
 
 /** 立绘姿态：talk = 面对面聊天（默认）；mix = 正在调酒（点单时） */

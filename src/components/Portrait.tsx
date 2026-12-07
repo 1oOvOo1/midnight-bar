@@ -1,4 +1,5 @@
 import type { Persona } from '../types'
+import { portraitUrl } from '../mood'
 
 /** 立绘舞台：展示当前调酒师的立绘，底部渐隐融进酒馆 */
 export function Portrait({ persona }: { persona: Persona }) {
@@ -6,7 +7,7 @@ export function Portrait({ persona }: { persona: Persona }) {
     <div className="relative h-52 shrink-0 overflow-hidden">
       <img
         key={persona.id}
-        src={`${import.meta.env.BASE_URL}portraits/${persona.id}.png`}
+        src={persona.portrait ?? portraitUrl(persona.id)}
         alt={persona.name}
         className="rise h-full w-full object-cover object-[center_18%]"
       />

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { portraitSrc, type Emotion, type Pose } from '../mood'
+import { portraitSrc, portraitUrl, type Emotion, type Pose } from '../mood'
 import type { Persona } from '../types'
 
 const EMOTIONS: Emotion[] = ['calm', 'happy', 'serious']
@@ -23,7 +23,7 @@ export function Scene({
   }, [persona.id, persona.portrait])
 
   const src = persona.portrait ?? portraitSrc(persona.id, emotion, pose)
-  const fallback = `${import.meta.env.BASE_URL}portraits/${persona.id}.png`
+  const fallback = portraitUrl(persona.id)
   return (
     <div className="absolute inset-0 overflow-hidden">
       <img
@@ -31,9 +31,11 @@ export function Scene({
         src={src}
         alt={persona.name}
         onError={(e) => {
-          // 缺图时退回该调酒师的基础立绘
+          // 缺某个表情/姿态时退回该调酒师的基础立绘（只退一次，避免死循环）
           const img = e.currentTarget
-          if (!persona.portrait && !img.src.endsWith(`/portraits/${persona.id}.png`)) img.src = fallback
+          if (persona.portrait || img.dataset.fellback) return
+          img.dataset.fellback = '1'
+          img.src = fallback
         }}
         className={`stage-img h-full w-full object-cover object-[center_12%] ${speaking ? 'talk' : ''}`}
       />
